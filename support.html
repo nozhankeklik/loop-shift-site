@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Loop Shift support">
+    <title>Loop Shift Support</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="document">
+      <a href="index.html" class="back">Loop Shift</a>
+      <h1>Support</h1>
+      <p class="muted">Help and contact / Yardım ve iletişim</p>
+
+      <h2>English</h2>
+      <p>
+        For support, bug reports, or feedback about Loop Shift, copy the email
+        address and send a message from any mail app:
+      </p>
+      <p>
+        <button
+          class="button"
+          type="button"
+          data-copy-email
+          data-copy-label="Email address copied."
+        >
+          Copy email address
+        </button>
+      </p>
+      <p class="muted">nozhankeklik.dev@gmail.com</p>
+      <p>
+        <a href="mailto:nozhankeklik.dev@gmail.com?subject=Loop%20Shift%20Support">
+          Try opening your mail app
+        </a>
+      </p>
+      <p class="status" data-copy-status></p>
+
+      <h2>Türkçe</h2>
+      <p>
+        Loop Shift ile ilgili destek, hata bildirimi veya geri bildirim için
+        e-posta adresini kopyalayıp dilediğin mail uygulamasından yazabilirsin:
+      </p>
+      <p>
+        <button
+          class="button"
+          type="button"
+          data-copy-email
+          data-copy-label="Mail adresi kopyalandı."
+        >
+          Mail adresini kopyala
+        </button>
+      </p>
+      <p class="muted">nozhankeklik.dev@gmail.com</p>
+      <p>
+        <a href="mailto:nozhankeklik.dev@gmail.com?subject=Loop%20Shift%20Support">
+          Mail uygulamasında açmayı dene
+        </a>
+      </p>
+      <p class="status" data-copy-status></p>
+
+      <p>
+        Please do not include passwords, payment information, phone numbers, or
+        other sensitive personal information in support emails.
+      </p>
+    </main>
+    <script>
+      const email = 'nozhankeklik.dev@gmail.com';
+      const buttons = document.querySelectorAll('[data-copy-email]');
+      const statuses = document.querySelectorAll('[data-copy-status]');
+
+      async function copyEmail(label) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(email);
+          } else {
+            const input = document.createElement('input');
+            input.value = email;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            input.remove();
+          }
+
+          statuses.forEach((node) => {
+            node.textContent = label;
+          });
+        } catch (error) {
+          statuses.forEach((node) => {
+            node.textContent = email;
+          });
+        }
+      }
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          copyEmail(button.dataset.copyLabel || email);
+        });
+      });
+    </script>
+  </body>
+</html>
